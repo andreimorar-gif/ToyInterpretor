@@ -10,10 +10,11 @@ import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.util.Optional;
 
 public record ReadFileStmt(IExp exp, String varName) implements IStmt { //S9
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
         if(!symTable.isDefined(varName))
             throw new StatementException("readFile: variable " + varName + " is not defined");
@@ -37,7 +38,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt { //S9
             throw new StatementException("readFile: a line of  " + fileName+ " is not an integer");
         }
         symTable.update(varName,new IntValue(n));
-        return state;
+        return Optional.empty();
     }
     @Override public String toString() { return "readFile(" + exp + ", " + varName + ")"; }
 
