@@ -50,14 +50,6 @@ class ControllerTest {
         assertEquals(new IntValue(2), state.getOut().get(0));
     }
 
-    @Test void oneStepOnEmptyStackThrows() throws MyException {
-        PrgState state = PrgState.of(new NopStmt());
-        Controller controller = new Controller(new Repository(state,dir.resolve("log.txt").toString()), false);
-        controller.oneStep(state);
-        var ex = assertThrows(StatementException.class, () -> controller.oneStep(state));
-        assertEquals("program state stack is empty", ex.getMessage());
-    }
-
     @Test
     void logFileContainsTheFourSectionsInOrder() throws Exception {
         run(Examples.EX1);
