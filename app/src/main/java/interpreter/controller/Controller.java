@@ -17,17 +17,17 @@ public class Controller {
         this.displayFlag = displayFlag;
     }
     public void allStep() throws MyException {
-        PrgState prg = repo.getCrtPrg();
-        repo.logPrgStateExec();
+        PrgState prg = repo.getPrgList().getFirst();
+        repo.logPrgStateExec(prg);
         display(prg);                         // only if the display flag is on
         while (!prg.getExeStack().isEmpty()) {
             prg.oneStep();
-            repo.logPrgStateExec();
+            repo.logPrgStateExec(prg);
             prg.getHeap().setContent(safeGarbageCollector(
                     getAddrFromSymTable(prg.getSymTable().toMap().values()),
                     prg.getHeap().getContent()
             ));
-            repo.logPrgStateExec();
+            repo.logPrgStateExec(prg);
             display(prg);
         }
     }
