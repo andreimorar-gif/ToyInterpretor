@@ -32,6 +32,13 @@ public class MyDictionary<K,V> implements IDictionary<K,V> {
     @Override public synchronized Map<K,V> toMap(){
         return Map.copyOf(map);
     }
+
+    @Override public synchronized IDictionary<K,V> copy(){
+        MyDictionary<K,V> result = new MyDictionary<>();
+        result.map.putAll(map);
+        return result;
+    }
+
     @Override public synchronized String toString(){
         StringJoiner sj = new StringJoiner(", ","{","}");
         for(var e : map.entrySet())
