@@ -147,4 +147,18 @@ class ControllerTest {
         assertEquals(List.of(running),
                 controller.removeCompletedPrg(new ArrayList<>(List.of(running, finished))));
     }
+    @Test
+    void example11() throws MyException, InterruptedException {
+        PrgState main = PrgState.of(Examples.EX11);
+        var repo = new Repository(main, dir.resolve("log.txt").toString());
+        new Controller(repo, false).allStep();
+        PrgState child = repo.getPrgList().getFirst();
+
+        assertEquals(Map.of("v",new IntValue(10),"a",new RefValue(1,new IntType())),
+                main.getSymTable().toMap());
+        assertEquals(Map.of("v",new IntValue(32),"a",new RefValue(1,new IntType())),
+                child.getSymTable().toMap());
+        assertEquals(Map.of(1,new IntValue(30)),main.getHeap().getContent());
+        assertEquals(List.of(new IntValue(10),new IntValue(30),new IntValue(32),new IntValue(30)),main.getOut().toList());
+    }
 }
