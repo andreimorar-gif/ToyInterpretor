@@ -31,7 +31,11 @@ public class Controller {
     }
 
     void oneStepForAllPrg(List<PrgState> prgList) throws MyException,InterruptedException {
-        for(PrgState prg : prgList) repo.logPrgStateExec(prg); // before the step
+        for(PrgState prg : prgList)
+        {
+            repo.logPrgStateExec(prg); // before the step
+            display(prg);
+        }
 
         List<Callable<Optional<PrgState>>> callList = prgList.stream()
                 .map(p -> (Callable<Optional<PrgState>>) p::oneStep)

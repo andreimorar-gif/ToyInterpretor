@@ -39,7 +39,7 @@ public class PrgState {
         return new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new MyDictionary<>(), new MyHeap(),program);
     }
 
-    public static synchronized int newId() { return nextId++; }
+    private static synchronized int newId() { return nextId++; }
 
     public int getId() { return id; }
     public boolean isNotCompleted() { return !exeStack.isEmpty(); }
