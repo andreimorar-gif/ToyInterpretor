@@ -3,8 +3,10 @@ package interpreter.controller;
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
-import interpreter.model.stmt.IStmt;
-import interpreter.model.stmt.NopStmt;
+import interpreter.model.exp.ReadHeapExp;
+import interpreter.model.exp.ValueExp;
+import interpreter.model.exp.VarExp;
+import interpreter.model.stmt.*;
 import interpreter.model.type.IntType;
 import interpreter.model.type.RefType;
 import interpreter.model.value.IntValue;
@@ -160,5 +162,18 @@ class ControllerTest {
                 child.getSymTable().toMap());
         assertEquals(Map.of(1,new IntValue(30)),main.getHeap().getContent());
         assertEquals(List.of(new IntValue(10),new IntValue(30),new IntValue(32),new IntValue(30)),main.getOut().toList());
+    }
+    @Test
+    void keepsALocationReachableOnlyFromAChildThread() throws MyException, InterruptedException {
+        // Ref int r; fork(new(r,20); print(rH(r))); nop; nop
+        IStmt program = new CompStmt(new VarDeclStmt("r",new RefType(new IntType())),
+                new CompStmt(new ForkStmt(
+                        new CompStmt(new NewStmt("r",new ValueExp(new IntValue(20))),
+                                new PrintStmt(new ReadHeapExp(new VarExp("r"))))),
+                        new CompStmt(new NopStmt(),
+                                new NopStmt())));
+
+        PrgState main = run(program);
+        assertEquals(List.of(new IntValue(20)),main.getOut().toList());
     }
 }
